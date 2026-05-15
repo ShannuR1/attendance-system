@@ -1,3 +1,14 @@
+function switchTab(tab) {
+    document.getElementById("check-tab").classList.toggle("active", tab === "check");
+    document.getElementById("records-tab").classList.toggle("active", tab === "records");
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+    
+    if (tab === "records") {
+        loadRecords();
+    }
+}
+
 function checkAttendance() {
     let name = document.getElementById("name").value.trim();
     let total = Number(document.getElementById("total").value);
@@ -39,8 +50,131 @@ function checkAttendance() {
 
     result.style.color = color;
     result.innerHTML = `
-        Student: <b>${name}</b><br>
-        Attendance: ${percentage.toFixed(2)}%<br>
-        Status: <b>${stage}</b>
+        <div class="result-content">
+            Student: <b>${name}</b><br>
+            Attendance: ${percentage.toFixed(2)}%<br>
+            Status: <b>${stage}</b><br>
+            <button class="save-btn" onclick="saveRecord('${name}', ${total}, ${attended}, ${percentage.toFixed(2)})">💾 Save Record</button>
+        </div>
     `;
+}
+
+function saveRecord(name, total, attended, percentage) {
+    let records = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+    
+    let record = {
+        id: Date.now(),
+        name: name,
+        total: total,
+        attended: attended,
+        percentage: parseFloat(percentage),
+        date: new Date().toLocaleDateString()
+    };
+    
+    records.push(record);
+    localStorage.setItem("attendanceRecords", JSON.stringify(records));
+    
+    let result = document.getElementById("result");
+    result.innerHTML += "<div style='margin-top: 10px; color: green;'>✅ Record saved successfully!</div>";
+}
+
+function loadRecords() {
+    let records = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+    let recordsList = document.getElementById("records-list");
+    let noRecords = document.getElementById("no-records");
+    
+    if (records.length === 0) {
+        recordsList.innerHTML = "";
+        noRecords.style.display = "block";
+        return;
+    }
+    
+    noRecords.style.display = "none";
+    recordsList.innerHTML = `
+        <table class="records-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Attended/Total</th>
+                    <th>Percentage</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${records.map(record => `
+                    <tr>
+                        <td>${record.name}</td>
+                        <td>${record.attended}/${record.total}</td>
+                        <td><strong>${record.percentage.toFixed(2)}%</strong></td>
+                        <td>${record.date}</td>
+                        <td>
+                            <button class="edit-btn" onclick="editRecord(${record.id})">✏️ Edit</button>
+                            <button class="delete-btn" onclick="deleteRecord(${record.id})">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+function editRecord(id) {
+    let records = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+    let record = records.find(r => r.id === id);
+    
+    if (!record) return;
+    
+    let newAttended = prompt("Enter classes attended:", record.attended);
+    if (newAttended === null) return;
+    
+    newAttended = Number(newAttended);
+    if (isNaN(newAttended) || newAttended < 0 || newAttended > record.total) {
+        alert("Invalid input");
+        return;
+    }
+    
+    record.attended = newAttended;
+    record.percentage = (newAttended / record.total) * 100;
+    
+    localStorage.setItem("attendanceRecords", JSON.stringify(records));
+    loadRecords();
+}
+
+function deleteRecord(id) {
+    if (confirm("Are you sure you want to delete this record?")) {
+        let records = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+        records = records.filter(r => r.id !== id);
+        localStorage.setItem("attendanceRecords", JSON.stringify(records));
+        loadRecords();
+    }
+}
+
+function clearAllRecords() {
+    if (confirm("Are you sure you want to delete ALL records? This cannot be undone.")) {
+        localStorage.removeItem("attendanceRecords");
+        loadRecords();
+    }
+}
+
+function exportRecords() {
+    let records = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+    
+    if (records.length === 0) {
+        alert("No records to export");
+        return;
+    }
+    
+    let csv = "Student Name,Attended,Total,Percentage,Date\n";
+    records.forEach(record => {
+        csv += `"${record.name}",${record.attended},${record.total},${record.percentage.toFixed(2)}%,${record.date}\n`;
+    });
+    
+    let blob = new Blob([csv], { type: "text/csv" });
+    let url = window.URL.createObjectURL(blob);
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "attendance_records.csv";
+    a.click();
+    window.URL.revokeObjectURL(url);
 }

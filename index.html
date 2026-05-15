@@ -10,15 +10,27 @@
 <div class="container">
     <h1>Student Attendance Tracker</h1>
 
-    <input type="text" id="name" placeholder="Student Name">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('check')">Check Attendance</button>
+        <button class="tab-btn" onclick="switchTab('records')">View Records</button>
+    </div>
 
-    <input type="number" id="total" placeholder="Total Classes">
+    <div id="check-tab" class="tab-content active">
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="number" id="total" placeholder="Total Classes">
+        <input type="number" id="attended" placeholder="Classes Attended">
+        <button class="primary-btn" onclick="checkAttendance()">Check Attendance</button>
+        <div id="result"></div>
+    </div>
 
-    <input type="number" id="attended" placeholder="Classes Attended">
-
-    <button onclick="checkAttendance()">Check Attendance</button>
-
-    <div id="result"></div>
+    <div id="records-tab" class="tab-content">
+        <div class="records-header">
+            <button class="export-btn" onclick="exportRecords()">📥 Export CSV</button>
+            <button class="clear-btn" onclick="clearAllRecords()">🗑️ Clear All</button>
+        </div>
+        <div id="records-list" class="records-list"></div>
+        <div id="no-records" class="no-records">No records saved yet</div>
+    </div>
 </div>
 
 <script src="script.js"></script>

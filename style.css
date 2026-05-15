@@ -1,20 +1,80 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #0f172a, #020617);
     color: white;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
 
 .container {
     background: rgba(255,255,255,0.1);
     padding: 30px;
     border-radius: 15px;
-    width: 320px;
+    width: 100%;
+    max-width: 800px;
     text-align: center;
     backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn.active {
+    color: #22c55e;
+    border-bottom-color: #22c55e;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 input {
@@ -24,6 +84,11 @@ input {
     border-radius: 8px;
     border: none;
     outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    background: rgba(34, 197, 94, 0.2);
 }
 
 button {
@@ -31,16 +96,168 @@ button {
     padding: 10px;
     border: none;
     border-radius: 8px;
-    background: #22c55e;
-    font-size: 16px;
+    font-size: 14px;
     cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
 }
 
-button:hover {
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.primary-btn:hover {
     background: #16a34a;
+    transform: scale(1.02);
 }
 
 #result {
     margin-top: 15px;
     font-size: 16px;
+}
+
+.result-content {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.save-btn {
+    background: #3b82f6;
+    color: white;
+    padding: 8px 15px;
+    margin-top: 10px;
+    width: auto;
+}
+
+.save-btn:hover {
+    background: #2563eb;
+}
+
+.records-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.export-btn, .clear-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.export-btn {
+    background: #3b82f6;
+}
+
+.export-btn:hover {
+    background: #2563eb;
+}
+
+.clear-btn {
+    background: #ef4444;
+}
+
+.clear-btn:hover {
+    background: #dc2626;
+}
+
+.records-list {
+    overflow-x: auto;
+}
+
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.records-table thead {
+    background: rgba(34, 197, 94, 0.2);
+}
+
+.records-table th, .records-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.records-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.records-table th {
+    font-weight: bold;
+    color: #22c55e;
+}
+
+.edit-btn, .delete-btn {
+    padding: 6px 12px;
+    margin: 2px;
+    font-size: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.edit-btn {
+    background: #3b82f6;
+}
+
+.edit-btn:hover {
+    background: #2563eb;
+}
+
+.delete-btn {
+    background: #ef4444;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+.no-records {
+    padding: 40px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .records-table {
+        font-size: 12px;
+    }
+
+    .records-table th, .records-table td {
+        padding: 8px;
+    }
+
+    .edit-btn, .delete-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
 }
