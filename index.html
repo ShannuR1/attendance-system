@@ -17,6 +17,7 @@
 
     <div id="check-tab" class="tab-content active">
         <input type="text" id="name" placeholder="Student Name">
+        <input type="text" id="subject" placeholder="Subject Name (e.g., Mathematics, Physics)">
         <input type="number" id="total" placeholder="Total Classes">
         <input type="number" id="attended" placeholder="Classes Attended">
         <button class="primary-btn" onclick="checkAttendance()">Check Attendance</button>
@@ -25,8 +26,16 @@
 
     <div id="records-tab" class="tab-content">
         <div class="records-header">
-            <button class="export-btn" onclick="exportRecords()">📥 Export CSV</button>
-            <button class="clear-btn" onclick="clearAllRecords()">🗑️ Clear All</button>
+            <div class="filter-group">
+                <label for="subject-filter">Filter by Subject:</label>
+                <select id="subject-filter" onchange="loadRecords()">
+                    <option value="">All Subjects</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button class="export-btn" onclick="exportRecords()">📥 Export CSV</button>
+                <button class="clear-btn" onclick="clearAllRecords()">🗑️ Clear All</button>
+            </div>
         </div>
         <div id="records-list" class="records-list"></div>
         <div id="no-records" class="no-records">No records saved yet</div>
